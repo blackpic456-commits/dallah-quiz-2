@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3b2e">
+<meta name="description" content="اختبار نظرية القيادة السعودية — النموذج الثاني: نموذج تدريبي تفاعلي، 35 سؤالًا، 30 دقيقة، النجاح 22.">
+<title>اختبار نظرية القيادة — النموذج الثاني</title>
+<style>
+:root{
+  --ink:#0f2430; --muted:#5f7484; --line:#e2e9ee; --bg:#f1f5f7;
+  --card:#ffffff; --brand:#0f6b4f; --brand-dark:#0a4d39; --brand-soft:#e7f3ee;
+  --bad:#c0392b; --bad-soft:#fdecea; --gold:#c99a2e; --warn:#d98324;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px;
+  -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+
+/* ---------- intro ---------- */
+.hero{
+  background:linear-gradient(160deg,#0d3b2e 0%,#0f6b4f 70%,#12805d 100%);
+  color:#fff;padding:26px 18px 22px;border-radius:0 0 22px 22px;margin:0 -14px 18px;
+  box-shadow:0 8px 24px rgba(10,60,44,.18);
+}
+.hero .eyebrow{font-size:12.5px;letter-spacing:.4px;opacity:.85;margin:0 0 6px}
+.hero h1{font-size:23px;line-height:1.45;margin:0 0 6px;font-weight:800}
+.hero p.sub{margin:0;font-size:14px;opacity:.9}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.chip{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:600;text-align:center;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,36,48,.04);
+}
+h2.sect{font-size:15px;margin:0 0 10px;color:var(--muted);font-weight:700}
+ul.rules{margin:0;padding:0 18px 0 0;font-size:14.5px}
+ul.rules li{margin-bottom:7px}
+ul.rules li:last-child{margin-bottom:0}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+.btn{
+  font:inherit;font-weight:700;border:0;border-radius:13px;padding:14px 18px;
+  cursor:pointer;transition:transform .08s ease, filter .15s ease;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(15,107,79,.28)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.wide{width:100%;font-size:16.5px;padding:16px}
+.btn.small{padding:9px 14px;font-size:14px;border-radius:11px}
+.resume{background:#fff8e8;border:1px solid #f0dcae;border-radius:14px;padding:14px;margin:0 0 12px}
+.resume p{margin:0 0 10px;font-size:14.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 auto}
+
+/* ---------- quiz bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
+  backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--line);
+  padding:10px 0 9px;
+}
+.bar-row{max-width:720px;margin:0 auto;padding:0 14px;display:flex;align-items:center;gap:10px}
+.timer{
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;letter-spacing:.5px;
+  background:var(--brand-soft);color:var(--brand-dark);border-radius:11px;padding:7px 11px;min-width:88px;text-align:center;
+}
+.timer.warn{background:#fff2e2;color:#a85b0a}
+.timer.over{background:var(--bad-soft);color:var(--bad)}
+.bar-mid{flex:1;min-width:0}
+.count{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.track{height:6px;background:#e8eef2;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .25s ease}
+
+/* ---------- questions ---------- */
+.q{padding:15px 15px 13px}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.qnum{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;
+  font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.qt{font-size:16.5px;font-weight:700;margin:0;line-height:1.65}
+.signwrap{display:flex;justify-content:center;margin:4px 0 14px}
+.sign{width:118px;height:auto;display:block;filter:drop-shadow(0 2px 6px rgba(15,36,48,.12))}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:13px;
+  padding:11px 12px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s;
+}
+.opt input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+.opt .dot{
+  flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid #c3d0d9;background:#fff;
+  position:relative;transition:border-color .12s;
+}
+.opt .dot::after{
+  content:"";position:absolute;inset:3px;border-radius:50%;background:var(--brand);
+  transform:scale(0);transition:transform .12s ease;
+}
+.opt .letter{
+  flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--muted);width:16px;text-align:center;
+}
+.opt .ot{font-size:15px;line-height:1.6}
+.opt:active{background:#f7fafb}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .dot{border-color:var(--brand)}
+.opt.sel .dot::after{transform:scale(1)}
+.opt.sel .letter{color:var(--brand-dark)}
+.opt.correct{border-color:#2e9e6b;background:#eefaf3}
+.opt.wrongpick{border-color:#d4695c;background:var(--bad-soft)}
+.opt.dim{opacity:.75}
+
+/* ---------- result ---------- */
+.scorecard{text-align:center;padding:22px 16px 18px;border-radius:18px;margin-bottom:14px;color:#fff}
+.scorecard.pass{background:linear-gradient(160deg,#0d3b2e,#12805d)}
+.scorecard.fail{background:linear-gradient(160deg,#5b1f18,#a53628)}
+.scorecard .verdict{font-size:15px;font-weight:700;opacity:.92;margin:0 0 4px}
+.scorecard .big{font-size:46px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.scorecard .big span{font-size:20px;font-weight:600;opacity:.8}
+.scorecard .line{font-size:13.5px;opacity:.9;margin-top:6px}
+.stats{display:flex;gap:8px;margin:12px 0 0}
+.stat{flex:1;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 6px}
+.stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;opacity:.85}
+.rev .qhead{margin-bottom:10px}
+.rev .qnum{background:#94a7b3}
+.ansrow{font-size:14.5px;padding:9px 12px;border-radius:11px;margin-bottom:7px;line-height:1.6}
+.ansrow.bad{background:var(--bad-soft);border:1px solid #f3cfc9}
+.ansrow.good{background:#eefaf3;border:1px solid #c9ebd9}
+.ansrow b{font-weight:800}
+.ref{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.allgood{background:#eefaf3;border:1px solid #c9ebd9;border-radius:14px;padding:14px;text-align:center;font-weight:700;color:#17614a}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(9,25,33,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.modal .sheet{background:#fff;border-radius:18px;padding:20px 18px 16px;max-width:520px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.modal h3{margin:0 0 8px;font-size:18px}
+.modal p{margin:0 0 16px;font-size:14.5px;color:var(--muted);line-height:1.65}
+.modal .row .btn{flex:1}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 8px 0;line-height:1.7}
+@media(min-width:640px){
+  .hero{border-radius:22px;margin:14px 0 18px;padding:30px 26px 26px}
+  .qt{font-size:17px}
+  .wrap{padding:0 18px 48px}
+  .modal{align-items:center}
+}
+@media(min-width:420px){.chips{grid-template-columns:repeat(4,auto);justify-content:start}}
+</style>
+</head>
+<body>
+
+<header id="bar" class="bar" hidden>
+  <div class="bar-row">
+    <div class="timer" id="timer">30:00</div>
+    <div class="bar-mid">
+      <div class="count" id="count">0 من 35</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button class="btn ghost small" id="submitTop" type="button">تسليم</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="hero">
+      <p class="eyebrow">المملكة العربية السعودية · الإدارة العامة للمرور</p>
+      <h1>اختبار نظرية القيادة</h1>
+      <p class="sub">النموذج الثاني — نموذج تدريبي تفاعلي على شكل ورقة الاختبار</p>
+      <div class="chips">
+        <span class="chip">35 سؤالًا</span>
+        <span class="chip">4 اختيارات لكل سؤال</span>
+        <span class="chip">30 دقيقة</span>
+        <span class="chip">النجاح 22 من 35</span>
+      </div>
+    </div>
+
+    <div id="resume" class="resume" hidden>
+      <p>لديك محاولة لم تكتمل، بقي منها <b id="resumeLeft">--:--</b>.</p>
+      <div class="row">
+        <button class="btn primary" id="resumeBtn" type="button">استكمال المحاولة</button>
+        <button class="btn ghost" id="discardBtn" type="button">بدء محاولة جديدة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sect">تعليمات الاختبار</h2>
+      <ul class="rules">
+        <li>عدد الأسئلة 35 سؤالًا، ولكل سؤال أربعة اختيارات وإجابة صحيحة واحدة فقط.</li>
+        <li>زمن الاختبار 30 دقيقة، ودرجة النجاح 22 إجابة صحيحة من 35.</li>
+        <li>اختر إجابة واحدة لكل سؤال، ولا تُحتسب أكثر من إجابة للسؤال الواحد.</li>
+        <li>لا تظهر الإجابات أو الدرجة إلا بعد التسليم.</li>
+        <li>يمكنك التسليم قبل انتهاء الوقت من زر «تسليم» أعلى الصفحة.</li>
+        <li>عند انتهاء الوقت يُسلَّم الاختبار تلقائيًا.</li>
+      </ul>
+      <p class="note">أُعد هذا النموذج من كتاب الإدارة العامة للمرور «رخصة القيادة» (إصدار أبريل 2022)، وجميع أسئلته وإجاباته واردة في الكتاب. الغرض منه التدريب، وليس ورقة الاختبار الرسمية.</p>
+    </div>
+
+    <button class="btn primary wide" id="startBtn" type="button">ابدأ الاختبار</button>
+    <footer>اختبار نظرية القيادة — النموذج الثاني</footer>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" hidden></section>
+
+  <!-- RESULT -->
+  <section id="result" hidden></section>
+
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <h3 id="modalTitle">تسليم الاختبار؟</h3>
+    <p id="modalBody"></p>
+    <div class="row">
+      <button class="btn ghost" id="modalCancel" type="button">رجوع</button>
+      <button class="btn primary" id="modalOk" type="button">تسليم الآن</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TOTAL = 35, PASS = 22, DURATION = 30*60*1000, KEY = "dallah-quiz-p2-v1";
+  var LETTERS = ["أ","ب","ج","د"];
+
+  var QUESTIONS = [
+    {"t": "ما معنى هذه الإشارة؟", "o": ["معبر مشاة", "معبر دراجات", "معبر حيوانات", "أمامك إشارة قف"], "a": 0, "sign": "pedestrian", "ref": "إشارات المرور — ص 64"},
+    {"t": "عند الانعطاف إلى اليمين في وجود ضوء أحمر (حيث يُسمح بذلك)، يجب أن تتوقف المركبة قبل الانعطاف لمدة:", "o": ["ثانية واحدة", "من 2 إلى 3 ثوانٍ", "5 ثوانٍ", "لا يلزم التوقف"], "a": 1, "ref": "الأولوية والإشارات الضوئية — ص 132"},
+    {"t": "مسافة الفرملة هي المسافة التي تقطعها المركبة:", "o": ["من إدراك الخطر حتى الضغط على الفرامل", "من الضغط على الفرامل حتى التوقف التام", "من بداية التجاوز حتى العودة إلى المسار", "من بداية الانعطاف حتى نهايته"], "a": 1, "ref": "السرعة ومسافة التوقف — ص 21"},
+    {"t": "أقل سن للحصول على رخصة قيادة عامة هو:", "o": ["18 سنة", "20 سنة", "21 سنة", "25 سنة"], "a": 1, "ref": "رخصة القيادة — ص 14"},
+    {"t": "يجوز التجاوز من الجانب الأيمن للطريق في الحالات التالية:", "o": ["إذا كان السائق أمامك يشير إلى نيته الانعطاف إلى اليسار، أو إذا كان الطريق مقسمًا إلى أكثر من مسارين في نفس الاتجاه", "إذا كان الطريق ضيقًا ومسارًا واحدًا", "إذا كانت المركبة أمامك تسير بسرعة عالية", "إذا كان الطريق منحنيًا وواضح الرؤية"], "a": 0, "ref": "التجاوز — ص 203"},
+    {"t": "ما معنى هذه الإشارة؟", "o": ["ممنوع الوقوف والانتظار", "ممنوع الوقوف ومسموح الانتظار", "ممنوع الدخول", "ممنوع التجاوز"], "a": 0, "sign": "nostop", "ref": "إشارات المرور — ص 57"},
+    {"t": "عدد النقاط المسجلة لمخالفة عدم التوقف عند الإشارة الحمراء:", "o": ["6 نقاط", "8 نقاط", "12 نقطة", "24 نقطة"], "a": 2, "ref": "المخالفات والنقاط المرورية — ص 43"},
+    {"t": "في الليل يجب على السائق استخدام مصابيح المركبة:", "o": ["على الطرق غير المضاءة فقط", "على الطرق المضاءة فقط", "دائمًا أثناء القيادة، سواء كانت الطريق مضاءة أم لا", "عند تجاوز مركبة أخرى فقط"], "a": 2, "ref": "استخدام مصابيح المركبة — ص 226"},
+    {"t": "يُمنع إيقاف المركبة على مسافة 20 مترًا أو أقل من:", "o": ["الأنفاق والجسور", "المساجد", "المدارس", "الحدائق العامة"], "a": 0, "ref": "إيقاف المركبة — ص 219"},
+    {"t": "في حادث نتجت عنه أضرار في المركبات دون إصابات، يتم الاتصال بـ:", "o": ["الهلال الأحمر 997", "نجم", "الدفاع المدني 998", "شرطة المرور 993"], "a": 1, "ref": "الحوادث المرورية — ص 28"},
+    {"t": "إذا وصلت إلى تقاطع ينظمه رجل مرور، فإن إشاراته اليدوية:", "o": ["لها الأولوية القصوى على الإشارات الضوئية ويجب الالتزام بها", "تُطبق فقط عند تعطل الإشارات الضوئية", "تُطبق فقط خارج أوقات الذروة", "استرشادية وليست ملزمة"], "a": 0, "ref": "الأولوية والإشارات الضوئية — ص 134"},
+    {"t": "زمن ردة الفعل القياسي المستخدم في حساب مسافة ردة الفعل هو:", "o": ["نصف ثانية", "ثانية واحدة", "ثانيتان", "ثلاث ثوانٍ"], "a": 1, "ref": "السرعة ومسافة التوقف — ص 20"},
+    {"t": "الإشارات التنظيمية الدائرية ذات الخلفية الزرقاء تدل على:", "o": ["إشارات تحذير من خطر", "إشارات إلزامية", "إشارات إرشادية", "إشارات مناطق عمل مؤقتة"], "a": 1, "ref": "إشارات المرور — ص 53"},
+    {"t": "أي من الحالات التالية يُمنع فيها التجاوز؟", "o": ["على الجسور والمنحنيات الخطرة والطرق الزلقة", "على طريق مستقيم واسع الرؤية", "على طريق مقسم إلى ثلاثة مسارات في نفس الاتجاه", "خارج حدود المدينة على طريق مزدوج مستقيم"], "a": 0, "ref": "التجاوز — ص 205"},
+    {"t": "إذا اقتربت مركبتان من تقاطع متساوٍ لكن ليس في نفس الوقت، فالأولوية:", "o": ["للمركبة الأقرب إلى التقاطع", "للمركبة الأبعد عن التقاطع", "للمركبة التي على الجانب الأيسر", "للمركبة الأكبر حجمًا"], "a": 0, "ref": "الأولوية والإشارات الضوئية — ص 140"},
+    {"t": "الفئة (2) من رخصة القيادة العامة (رخصة النقل) تسمح بقيادة مركبات نقل لا يزيد وزنها الإجمالي عن:", "o": ["1500 كغم", "2500 كغم", "3500 كغم", "5000 كغم"], "a": 2, "ref": "رخصة القيادة — ص 14"},
+    {"t": "علامات حق الأولوية تكون عادة:", "o": ["دائرية الشكل", "مستطيلة الشكل", "مثمّنة أو مثلثًا مقلوبًا", "صفراء بإطار أحمر"], "a": 2, "ref": "إشارات المرور — ص 53"},
+    {"t": "أضواء الرجوع للخلف في المركبة تصدر ضوءًا أبيض وتعمل:", "o": ["عند الضغط على الفرامل", "فقط عندما يكون ناقل الحركة في وضعية الرجوع (R)", "عند تشغيل المصابيح العالية", "عند تشغيل إشارة التحذير من المخاطر"], "a": 1, "ref": "استخدام مصابيح المركبة — ص 224"},
+    {"t": "عند بلوغ 24 نقطة، تُسحب رخصة القيادة للمرة الأولى في السنة الهجرية الواحدة لمدة:", "o": ["شهر واحد", "3 أشهر", "6 أشهر", "سنة كاملة"], "a": 1, "ref": "المخالفات والنقاط المرورية — ص 44"},
+    {"t": "عند سرعة 100 كم/ساعة على طريق جاف، تكون مسافة التوقف:", "o": ["88 مترًا", "100 متر", "130 مترًا", "180 مترًا"], "a": 2, "ref": "السرعة ومسافة التوقف — ص 22"},
+    {"t": "يُمنع إيقاف المركبة على مسافة أقل من ...... من مكان عبور طلاب المدارس:", "o": ["متر واحد", "متر ونصف", "3 أمتار", "5 أمتار"], "a": 1, "ref": "إيقاف المركبة — ص 218"},
+    {"t": "إذا نتج عن الحادث إصابة أو وفاة، فإن مدة إيقاف السائق لا تتجاوز:", "o": ["24 ساعة", "48 ساعة", "72 ساعة", "7 أيام"], "a": 2, "ref": "الحوادث المرورية — ص 29"},
+    {"t": "المركبات التي تسير في خط مستقيم تكون لها الأولوية على:", "o": ["المركبات التي تغيّر مسارها أو تنعطف", "المركبات القادمة من اليمين", "مركبات الطوارئ", "المركبات الأكبر حجمًا"], "a": 0, "ref": "الأولوية والإشارات الضوئية — ص 142"},
+    {"t": "الإشارات الإرشادية ذات الخلفية الخضراء تشير عادة إلى:", "o": ["المزارع والمجمعات الترفيهية", "الشوارع والأحياء داخل المدن", "المرافق الهامة مثل المطارات", "الطرق خارج حدود المدينة"], "a": 1, "ref": "إشارات المرور — ص 59"},
+    {"t": "أي من الحالات التالية يُعد من محظورات التجاوز؟", "o": ["أن تبدأ مركبة خلفك بتجاوزك", "أن يكون الطريق مقسمًا بخطوط متقطعة", "أن تكون الرؤية واضحة لمسافة بعيدة", "أن تكون المركبة أمامك تسير بسرعة أقل من الحد الأقصى"], "a": 0, "ref": "التجاوز — ص 209"},
+    {"t": "الدوران للخلف على شكل حرف U عند التقاطع:", "o": ["مسموح دائمًا", "مسموح فقط إذا لم توجد إشارة مرور أو إشارة ضوئية تمنع ذلك", "ممنوع في جميع الحالات", "مسموح في التقاطعات المزدحمة فقط"], "a": 1, "ref": "الأولوية والإشارات الضوئية — ص 157"},
+    {"t": "على الطرق خارج المدينة، عند وجود مركبات قادمة من الجهة المقابلة يجب على السائق:", "o": ["إطفاء المصابيح العالية على مسافة كافية لتمكينها من متابعة مسارها", "تشغيل المصابيح العالية لتنبيهها", "تشغيل أضواء الضباب الخلفية", "القيادة في منتصف الطريق"], "a": 0, "ref": "استخدام مصابيح المركبة — ص 230"},
+    {"t": "أي مما يلي يجعل مسافة الفرملة أطول؟", "o": ["سوء حالة الإطارات وحمولة المركبة الثقيلة", "طريق جاف ومستوٍ", "فرامل جديدة في حالة جيدة", "القيادة بسرعة منخفضة"], "a": 0, "ref": "السرعة ومسافة التوقف — ص 21"},
+    {"t": "إذا تعطلت مركبة على الطريق السريع ليلًا، يجب:", "o": ["تركها في المسار مع تشغيل المصابيح العادية", "إيقافها بعيدًا عن الطريق إن أمكن ووضع أضواء حمراء عليها", "الوقوف خلفها دون أي إشارات", "سحبها إلى منتصف الطريق"], "a": 1, "ref": "إيقاف المركبة — ص 222"},
+    {"t": "لا يجوز نقل المركبات المتورطة في حادث إلا إذا:", "o": ["كان الحادث ليلًا", "أعاقت المركبة حركة المرور أو شكلت خطرًا، أو كان الحادث بسيطًا واتفق الطرفان", "طلب أحد الطرفين ذلك", "كانت المركبة قديمة"], "a": 1, "ref": "الحوادث المرورية — ص 29"},
+    {"t": "على طريق جبلي منحدر، تكون الأولوية:", "o": ["للمركبات الصاعدة", "للمركبات النازلة", "للمركبة الأسرع", "للمركبة الأكبر"], "a": 0, "ref": "الأولوية والإشارات الضوئية — ص 146"},
+    {"t": "تُوضع علامات المرور بشكل رئيسي على:", "o": ["الجانب الأيمن من الطريق وتكون عاكسة", "الجانب الأيسر من الطريق فقط", "وسط الطريق", "الأرصفة داخل المدن فقط"], "a": 0, "ref": "إشارات المرور — ص 54"},
+    {"t": "مسافة ردة الفعل تُحسب بالمعادلة:", "o": ["(السرعة ÷ 10) × 3", "(السرعة ÷ 10) × (السرعة ÷ 10)", "السرعة ÷ 2", "(السرعة ÷ 10) × 5"], "a": 0, "ref": "السرعة ومسافة التوقف — ص 22"},
+    {"t": "إذا كان الضوء أخضر لكن التقاطع مشغول وقد تعلق المركبة داخله، يجب على السائق:", "o": ["الدخول بسرعة لعبور التقاطع", "التوقف قبل المعبر وعدم الدخول حتى يخلو", "إطلاق المنبه للمركبات الأخرى", "تجاوز خط التوقف والانتظار داخل التقاطع"], "a": 1, "ref": "الأولوية والإشارات الضوئية — ص 159"},
+    {"t": "إشارة «أعطِ حق الأولوية» تعني:", "o": ["إعطاء حق الأولوية للسائقين الآخرين والتوقف إذا لزم الأمر", "التوقف التام لمدة 3 ثوانٍ", "المرور أولًا قبل المركبات الأخرى", "زيادة السرعة لعبور التقاطع"], "a": 0, "ref": "الأولوية والإشارات الضوئية — ص 135"}
+  ];
+
+  var el = {
+    intro: document.getElementById("intro"),
+    quiz: document.getElementById("quiz"),
+    result: document.getElementById("result"),
+    bar: document.getElementById("bar"),
+    timer: document.getElementById("timer"),
+    count: document.getElementById("count"),
+    fill: document.getElementById("fill"),
+    submitTop: document.getElementById("submitTop"),
+    startBtn: document.getElementById("startBtn"),
+    resume: document.getElementById("resume"),
+    resumeLeft: document.getElementById("resumeLeft"),
+    resumeBtn: document.getElementById("resumeBtn"),
+    discardBtn: document.getElementById("discardBtn"),
+    modal: document.getElementById("modal"),
+    modalTitle: document.getElementById("modalTitle"),
+    modalBody: document.getElementById("modalBody"),
+    modalOk: document.getElementById("modalOk"),
+    modalCancel: document.getElementById("modalCancel")
+  };
+
+  var S = { order: [], answers: {}, startedAt: 0, endsAt: 0, submitted: false, tid: null };
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function fmt(ms){
+    if (ms < 0) ms = 0;
+    var total = Math.floor(ms / 1000);
+    return pad(Math.floor(total / 60)) + ":" + pad(total % 60);
+  }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function signSVG(kind){
+    if (kind === "pedestrian"){
+      return '<svg class="sign" viewBox="0 0 200 178" role="img" aria-label="إشارة تحذير: معبر مشاة">'
+        + '<path d="M100 16 L184 162 H16 Z" fill="#fff" stroke="#d62828" stroke-width="19" stroke-linejoin="round"/>'
+        + '<g fill="#151515">'
+        + '<rect x="72" y="116" width="56" height="6.5" rx="1"/>'
+        + '<rect x="64" y="129" width="72" height="6.5" rx="1"/>'
+        + '<rect x="56" y="142" width="88" height="6.5" rx="1"/>'
+        + '</g>'
+        + '<g stroke="#151515" stroke-width="5.2" stroke-linecap="round" fill="none">'
+        + '<circle cx="101" cy="76" r="8" fill="#151515" stroke="none"/>'
+        + '<path d="M101 86 L99 108"/>'
+        + '<path d="M99 108 L86 122"/><path d="M99 108 L112 120"/>'
+        + '<path d="M100 92 L114 100"/><path d="M100 92 L87 84"/>'
+        + '</g></svg>';
+    }
+    if (kind === "nostop"){
+      return '<svg class="sign" viewBox="0 0 200 200" role="img" aria-label="إشارة: ممنوع الوقوف والانتظار">'
+        + '<circle cx="100" cy="100" r="94" fill="#12499b"/>'
+        + '<circle cx="100" cy="100" r="86" fill="none" stroke="#d62828" stroke-width="15"/>'
+        + '<path d="M58 58 L142 142" stroke="#d62828" stroke-width="17" stroke-linecap="round"/>'
+        + '<path d="M142 58 L58 142" stroke="#d62828" stroke-width="17" stroke-linecap="round"/></svg>';
+    }
+    if (kind === "children"){
+      return '<svg class="sign" viewBox="0 0 200 178" role="img" aria-label="إشارة تحذير: معبر أطفال">'
+        + '<path d="M100 16 L184 162 H16 Z" fill="#fff" stroke="#d62828" stroke-width="19" stroke-linejoin="round"/>'
+        + '<g stroke="#151515" stroke-width="4.6" stroke-linecap="round" fill="none">'
+        + '<circle cx="79" cy="92" r="8.5" fill="#151515" stroke="none"/>'
+        + '<path d="M79 102 L74 126"/><path d="M62 111 L93 106"/><path d="M74 126 L63 143"/><path d="M74 126 L87 141"/>'
+        + '<circle cx="120" cy="103" r="7.5" fill="#151515" stroke="none"/>'
+        + '<path d="M120 111 L116 130"/><path d="M106 118 L130 113"/><path d="M116 130 L109 145"/><path d="M116 130 L126 142"/>'
+        + '</g></svg>';
+    }
+    if (kind === "noentry"){
+      return '<svg class="sign" viewBox="0 0 200 200" role="img" aria-label="إشارة: ممنوع الدخول">'
+        + '<circle cx="100" cy="100" r="90" fill="#d62828"/>'
+        + '<rect x="32" y="86" width="136" height="28" fill="#fff"/></svg>';
+    }
+    return '<svg class="sign" viewBox="0 0 200 200" role="img" aria-label="إشارة: أقصى سرعة 125 كم/ساعة">'
+      + '<circle cx="100" cy="100" r="94" fill="#d62828"/>'
+      + '<circle cx="100" cy="100" r="72" fill="#fff"/>'
+      + '<text x="100" y="123" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="700" fill="#151515">125</text></svg>';
+  }
+
+  function save(){
+    if (S.submitted) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        order: S.order, answers: S.answers, startedAt: S.startedAt, endsAt: S.endsAt
+      }));
+    } catch (e) {}
+  }
+  function clearSave(){ try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  function renderQuiz(){
+    var html = "";
+    S.order.forEach(function(qi, pos){
+      var q = QUESTIONS[qi];
+      html += '<article class="card q" data-qi="' + qi + '">'
+        + '<div class="qhead"><span class="qnum">' + (pos + 1) + '</span>'
+        + '<h2 class="qt">' + q.t + '</h2></div>'
+        + (q.sign ? '<div class="signwrap">' + signSVG(q.sign) + '</div>' : '')
+        + '<div class="opts" role="radiogroup" aria-label="اختيارات السؤال ' + (pos + 1) + '">';
+      q.o.forEach(function(text, oi){
+        var picked = S.answers[qi] === oi;
+        html += '<label class="opt' + (picked ? " sel" : "") + '">'
+          + '<input type="radio" name="q' + qi + '" value="' + oi + '"' + (picked ? " checked" : "") + '>'
+          + '<span class="dot" aria-hidden="true"></span>'
+          + '<span class="letter">' + LETTERS[oi] + '</span>'
+          + '<span class="ot">' + text + '</span></label>';
+      });
+      html += '</div></article>';
+    });
+    html += '<button class="btn primary wide" id="submitBottom" type="button" style="margin-top:6px">تسليم الاختبار</button>';
+    el.quiz.innerHTML = html;
+  }
+
+  function updateProgress(){
+    var n = Object.keys(S.answers).length;
+    el.count.textContent = n + " من " + TOTAL;
+    el.fill.style.width = Math.round(n / TOTAL * 100) + "%";
+  }
+
+  function tick(){
+    var left = S.endsAt - Date.now();
+    el.timer.textContent = fmt(left);
+    el.timer.classList.toggle("warn", left <= 5 * 60000 && left > 0);
+    el.timer.classList.toggle("over", left <= 0);
+    if (left <= 0){
+      stopTimer();
+      finish(true);
+    }
+  }
+  function startTimer(){
+    stopTimer();
+    tick();
+    S.tid = setInterval(tick, 250);
+  }
+  function stopTimer(){
+    if (S.tid){ clearInterval(S.tid); S.tid = null; }
+  }
+
+  function showQuizScreen(){
+    el.intro.hidden = true;
+    el.result.hidden = true;
+    el.quiz.hidden = false;
+    el.bar.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function begin(order, answers, startedAt, endsAt){
+    S.order = order;
+    S.answers = answers || {};
+    S.startedAt = startedAt;
+    S.endsAt = endsAt;
+    S.submitted = false;
+    renderQuiz();
+    updateProgress();
+    showQuizScreen();
+    startTimer();
+    save();
+  }
+
+  function startNew(){
+    var now = Date.now();
+    begin(shuffle(QUESTIONS.map(function(_, i){ return i; })), {}, now, now + DURATION);
+  }
+
+  function onAnswer(qi, oi){
+    if (S.submitted) return;
+    S.answers[qi] = oi;
+    var card = el.quiz.querySelector('article[data-qi="' + qi + '"]');
+    if (card){
+      var opts = card.querySelectorAll(".opt");
+      for (var i = 0; i < opts.length; i++) opts[i].classList.toggle("sel", i === oi);
+    }
+    updateProgress();
+    save();
+  }
+
+  function askSubmit(){
+    var unanswered = TOTAL - Object.keys(S.answers).length;
+    if (unanswered > 0){
+      el.modalTitle.textContent = "لديك " + unanswered + " سؤالًا بدون إجابة";
+      el.modalBody.textContent = "الأسئلة الفارغة تُحسب خاطئة. يمكنك الرجوع وإكمالها قبل التسليم.";
+    } else {
+      el.modalTitle.textContent = "تسليم الاختبار؟";
+      el.modalBody.textContent = "بعد التسليم تظهر درجتك ومراجعة الأخطاء، ولا يمكن تعديل الإجابات.";
+    }
+    el.modalOk.textContent = "تسليم الآن";
+    el.modalCancel.textContent = "رجوع";
+    el.modal.hidden = false;
+  }
+  function closeModal(){ el.modal.hidden = true; }
+
+  function finish(auto){
+    if (S.submitted) return;
+    S.submitted = true;
+    stopTimer();
+    closeModal();
+    clearSave();
+
+    var score = 0, wrong = [];
+    S.order.forEach(function(qi){
+      var chosen = S.answers.hasOwnProperty(qi) ? S.answers[qi] : null;
+      if (chosen === QUESTIONS[qi].a) score++;
+      else wrong.push({ qi: qi, chosen: chosen });
+    });
+
+    var passed = score >= PASS;
+    var used = Math.min(Date.now() - S.startedAt, DURATION);
+    var unanswered = TOTAL - Object.keys(S.answers).length;
+
+    var html = '<div class="scorecard ' + (passed ? "pass" : "fail") + '">'
+      + '<p class="verdict">' + (passed ? "ناجح" : "لم تصل إلى درجة النجاح") + '</p>'
+      + '<div class="big">' + score + ' <span>/ ' + TOTAL + '</span></div>'
+      + '<div class="line">' + (auto ? "انتهى الوقت وسُلّم الاختبار تلقائيًا" : "درجة النجاح " + PASS + " من " + TOTAL)
+      + ' · الوقت المستغرق ' + fmt(used) + '</div>'
+      + '<div class="stats">'
+      + '<div class="stat"><b>' + score + '</b><span>صحيحة</span></div>'
+      + '<div class="stat"><b>' + (wrong.length - unanswered) + '</b><span>خاطئة</span></div>'
+      + '<div class="stat"><b>' + unanswered + '</b><span>بدون إجابة</span></div>'
+      + '</div></div>';
+
+    if (!passed){
+      html += '<div class="card" style="text-align:center;font-size:14.5px">تحتاج <b>' + (PASS - score) + '</b> إجابة صحيحة إضافية للنجاح. راجع الأسئلة التالية ثم أعد المحاولة.</div>';
+    }
+
+    html += '<h2 class="sect" style="margin:18px 4px 10px">' + (wrong.length ? "مراجعة الأسئلة الخاطئة (" + wrong.length + ")" : "") + '</h2>';
+
+    if (!wrong.length){
+      html += '<div class="allgood">ما شاء الله — كل الإجابات صحيحة.</div>';
+    } else {
+      wrong.forEach(function(w, n){
+        var q = QUESTIONS[w.qi];
+        html += '<article class="card q rev">'
+          + '<div class="qhead"><span class="qnum">' + (n + 1) + '</span>'
+          + '<h2 class="qt">' + q.t + '</h2></div>'
+          + (q.sign ? '<div class="signwrap">' + signSVG(q.sign) + '</div>' : '')
+          + (w.chosen === null
+              ? '<div class="ansrow bad"><b>لم تُجب</b> عن هذا السؤال.</div>'
+              : '<div class="ansrow bad"><b>إجابتك:</b> ' + LETTERS[w.chosen] + ' — ' + q.o[w.chosen] + '</div>')
+          + '<div class="ansrow good"><b>الإجابة الصحيحة:</b> ' + LETTERS[q.a] + ' — ' + q.o[q.a] + '</div>'
+          + '<p class="ref">المرجع في الكتاب: ' + q.ref + '</p>'
+          + '</article>';
+      });
+    }
+
+    html += '<button class="btn primary wide" id="restartBtn" type="button" style="margin-top:14px">إعادة الاختبار بترتيب جديد</button>'
+      + '<footer>اختبار نظرية القيادة — النموذج الثاني</footer>';
+
+    el.result.innerHTML = html;
+    el.quiz.hidden = true;
+    el.bar.hidden = true;
+    el.result.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- events ---------- */
+  el.startBtn.addEventListener("click", startNew);
+
+  el.quiz.addEventListener("change", function(e){
+    var input = e.target;
+    if (!input || input.type !== "radio") return;
+    var card = input.closest("article[data-qi]");
+    if (!card) return;
+    onAnswer(parseInt(card.getAttribute("data-qi"), 10), parseInt(input.value, 10));
+  });
+
+  el.quiz.addEventListener("click", function(e){
+    if (e.target && e.target.id === "submitBottom") askSubmit();
+  });
+
+  el.result.addEventListener("click", function(e){
+    if (e.target && e.target.id === "restartBtn") startNew();
+  });
+
+  el.submitTop.addEventListener("click", askSubmit);
+  el.modalCancel.addEventListener("click", closeModal);
+  el.modalOk.addEventListener("click", function(){ finish(false); });
+  el.modal.addEventListener("click", function(e){ if (e.target === el.modal) closeModal(); });
+
+  el.resumeBtn.addEventListener("click", function(){
+    var saved = readSave();
+    if (!saved) { el.resume.hidden = true; startNew(); return; }
+    begin(saved.order, saved.answers, saved.startedAt, saved.endsAt);
+  });
+  el.discardBtn.addEventListener("click", function(){
+    clearSave();
+    el.resume.hidden = true;
+    startNew();
+  });
+
+  function readSave(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.order || s.order.length !== TOTAL) return null;
+      if (!s.endsAt || s.endsAt <= Date.now()) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  (function init(){
+    var saved = readSave();
+    if (saved){
+      el.resumeLeft.textContent = fmt(saved.endsAt - Date.now());
+      el.resume.hidden = false;
+    } else {
+      clearSave();
+    }
+  })();
+})();
+</script>
+</body>
+</html>
